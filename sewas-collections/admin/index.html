@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | SEWA'S COLLECTIONS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="dashboard-page">
+  <div class="demo-mode-badge" id="demoBadge" hidden>DEMO MODE</div>
+  <aside class="admin-sidebar">
+    <img src="../images/branding/sewas-logo.png" alt="SEWA'S COLLECTIONS">
+    <nav>
+      <button class="active" type="button" data-view="overview">Overview</button>
+      <button type="button" data-view="products">Products</button>
+      <button type="button" id="newProductButton">Add product</button>
+    </nav>
+    <button class="logout-button" id="logoutButton" type="button">Log out</button>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-header">
+      <div><span>SEWA'S COLLECTIONS</span><h1 id="viewTitle">Overview</h1></div>
+      <button class="admin-primary" id="headerNewButton" type="button">+ Add product</button>
+    </header>
+    <section id="overviewView">
+      <div class="stat-grid">
+        <article><span>Total products</span><strong id="statTotal">—</strong></article>
+        <article><span>Published</span><strong id="statPublished">—</strong></article>
+        <article><span>Drafts</span><strong id="statDrafts">—</strong></article>
+        <article><span>Featured</span><strong id="statFeatured">—</strong></article>
+        <article><span>New arrivals</span><strong id="statNew">—</strong></article>
+      </div>
+    </section>
+    <section id="productsView" hidden>
+      <div class="table-toolbar">
+        <input id="productSearch" type="search" placeholder="Search products" aria-label="Search products">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option>Bags</option><option>Purses</option><option>Shoes</option><option>Accessories</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <dialog id="productDialog">
+    <form id="productForm">
+      <header><div><span id="formMode">Create product</span><h2 id="formTitle">Add product</h2></div><button class="dialog-close" type="button" id="closeDialog" aria-label="Close">×</button></header>
+      <div class="form-grid">
+        <label>Product name<input name="name" required></label>
+        <label>Category<select name="category" required><option>Bags</option><option>Purses</option><option>Shoes</option><option>Accessories</option></select></label>
+        <label>Product type<input name="product_type" placeholder="Handbags, Sneakers, Wallets"></label>
+        <label>Audience<select name="gender"><option>Women</option><option>Men</option><option>Unisex</option></select></label>
+        <label class="wide">Description<textarea name="description" rows="3"></textarea></label>
+        <label>Price (₦)<input name="price" type="number" min="0" step="1" required></label>
+        <section class="editor-section wide">
+          <div class="editor-heading"><strong>Product colours</strong><span>Add from the menu or enter a custom colour.</span></div>
+          <div class="editor-controls">
+            <select id="colourPreset" aria-label="Choose a colour">
+              <option value="">Choose colour</option><option>Black</option><option>Brown</option><option>Burgundy</option>
+              <option>Cream</option><option>Beige</option><option>White</option><option>Tan</option><option>Gold</option><option value="custom">Custom colour…</option>
+            </select>
+            <input id="customColourName" type="text" placeholder="Custom colour name" aria-label="Custom colour name" hidden>
+            <input id="colourValue" type="color" value="#171717" aria-label="Colour swatch value">
+            <input id="colourImage" type="file" accept="image/*" aria-label="Colour-specific product image">
+            <button class="admin-secondary compact" id="addColour" type="button">Add colour</button>
+          </div>
+          <div class="editor-list" id="colourList"></div>
+        </section>
+        <section class="editor-section wide">
+          <div class="editor-heading"><strong>Available sizes</strong><span>Choose a common size or add your own.</span></div>
+          <div class="editor-controls">
+            <select id="sizePreset" aria-label="Choose a size">
+              <option value="">Choose size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+              <option>Small</option><option>Medium</option><option>Large</option>
+              <option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option>
+              <option value="custom">Custom size…</option>
+            </select>
+            <input id="customSizeName" type="text" placeholder="Custom size label" aria-label="Custom size label" hidden>
+            <button class="admin-secondary compact" id="addSize" type="button">Add size</button>
+          </div>
+          <div class="editor-list size-list" id="sizeList"></div>
+        </section>
+        <label>Stock quantity<input name="stock" type="number" min="0" value="0"></label>
+        <section class="editor-section wide">
+          <div class="editor-heading"><strong>Size availability</strong><span>Optionally mark specific colour and size combinations unavailable.</span></div>
+          <div class="editor-controls">
+            <select id="variantColour" aria-label="Variant colour"></select>
+            <select id="variantSize" aria-label="Variant size"></select>
+            <button class="admin-secondary compact" id="addVariant" type="button">Add combination</button>
+          </div>
+          <div class="editor-list" id="variantList"></div>
+        </section>
+        <section class="editor-section wide">
+          <div class="editor-heading"><strong>Specifications</strong><span>Optional product details such as material, closure or dimensions.</span></div>
+          <div class="editor-controls">
+            <select id="specName" aria-label="Specification type">
+              <option value="">Choose detail</option><option>Material</option><option>Closure</option><option>Dimensions</option>
+              <option>Capacity</option><option>Heel</option><option>Outsole</option><option>Care</option><option value="custom">Custom detail…</option>
+            </select>
+            <input id="customSpecName" type="text" placeholder="Detail name" aria-label="Custom specification name" hidden>
+            <input id="specValue" type="text" placeholder="Detail value" aria-label="Specification value">
+            <button class="admin-secondary compact" id="addSpecification" type="button">Add detail</button>
+          </div>
+          <div class="editor-list" id="specificationList"></div>
+        </section>
+        <label class="wide">Main product image<input name="main_image" type="file" accept="image/*"></label>
+        <div class="image-preview wide"><img id="mainPreview" alt="Main product preview"></div>
+        <label class="wide">Additional images<input name="gallery_images" type="file" accept="image/*" multiple></label>
+        <label class="check wide"><input name="is_available" type="checkbox" checked> Available</label>
+        <label class="check"><input name="is_featured" type="checkbox"> Featured</label>
+        <label class="check"><input name="is_new_arrival" type="checkbox"> New arrival</label>
+        <label class="check"><input name="is_published" type="checkbox" checked> Published</label>
+      </div>
+      <div class="form-error" id="productError" role="alert"></div>
+      <div class="form-success" id="productSuccess" role="status"></div>
+      <footer><button class="admin-secondary" type="button" id="cancelDialog">Cancel</button><button class="admin-primary" type="submit" id="saveProduct">Save product</button></footer>
+    </form>
+  </dialog>
+  <script src="../js/config.js"></script>
+  <script src="../js/demo-products.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

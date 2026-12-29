@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>SEWA'S COLLECTIONS | Expressing dignity through fashion</title>
+  <meta name="description" content="SEWA'S COLLECTIONS premium ladies' bags, handbags, purses and unisex shoes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div class="demo-indicator" id="demoIndicator" hidden>DEMO CATALOGUE</div>
+  <div class="boutique image-mode" id="boutique" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="brand-signature">
+    <a href="./" aria-label="SEWA'S COLLECTIONS home"><img src="./images/branding/sewas-logo.png" alt="SEWA'S COLLECTIONS"></a>
+  </header>
+  <div class="ghost-brand" id="ghostBrand" aria-hidden="true">
+    <span>S</span><span>E</span><span>W</span><span>A</span><span>'</span><span>S</span>
+  </div>
+  <section class="shopping-bar glass" aria-label="Selected product">
+    <button class="selected-thumb" id="selectedThumbButton" type="button" aria-label="View selected product">
+      <img id="selectedThumb" alt="" width="62" height="62">
+    </button>
+    <div class="selected-copy">
+      <div class="roll-mask"><strong id="selectedName">Loading collection</strong></div>
+      <div class="roll-mask"><span id="selectedPrice">Please wait</span></div>
+    </div>
+    <div class="selectors" id="selectors">
+      <div class="selector-group" id="sizeGroup" hidden>
+        <span class="selector-label" id="sizeLabel">Size</span><div class="chip-row" id="sizeOptions"></div>
+      </div>
+      <div class="selector-group" id="colourGroup" hidden>
+        <span class="selector-label" id="colourLabel">Shade</span><div class="swatch-row" id="colourOptions"></div>
+      </div>
+    </div>
+    <div class="quantity-control" id="quantityControl" aria-label="Quantity">
+      <button type="button" id="quantityDown" aria-label="Decrease quantity">−</button>
+      <span id="quantityValue">1</span>
+      <button type="button" id="quantityUp" aria-label="Increase quantity">+</button>
+    </div>
+    <button class="add-bag-button" id="addToBag" type="button" disabled>Add to bag</button>
+    <button class="order-button" id="whatsappOrder" type="button" disabled>ORDER ON WHATSAPP</button>
+  </section>
+  <main class="showroom" id="showroom" aria-label="Interactive 3D product showcase">
+    <div class="main-product" id="mainProduct" aria-live="polite">
+      <div class="product-shadow"></div><div class="shimmer-grid"></div>
+      <img class="main-image current" id="mainCurrent" alt="">
+      <img class="main-image incoming" id="mainIncoming" alt="">
+      <div class="sunlight-scan"></div>
+    </div>
+    <div class="carousel" id="carousel"></div>
+    <div class="showroom-state" id="showroomState" role="status">
+      <span class="state-mark"></span><strong>Loading the collection</strong>
+      <p>Connecting to the SEWA'S COLLECTIONS catalogue.</p>
+    </div>
+  </main>
+  <nav class="carousel-arrows" aria-label="Product navigation">
+    <button class="glass nav-arrow nav-prev" id="previousProduct" type="button" aria-label="Previous product"><span aria-hidden="true">‹</span></button>
+    <button class="glass nav-arrow nav-next" id="nextProduct" type="button" aria-label="Next product"><span aria-hidden="true">›</span></button>
+  </nav>
+  <aside class="utility-rail glass" aria-label="Boutique shopping tools">
+    <button class="rail-button" id="bagButton" type="button" aria-label="Open shopping bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Zm3 0V6a3 3 0 0 1 6 0v2"/></svg><span class="rail-count" id="bagCount">0</span>
+    </button>
+    <button class="rail-button" id="wishlistButton" type="button" aria-label="Add to wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg><span class="rail-count" id="wishlistCount">0</span>
+    </button>
+    <button class="rail-button" id="detailsButton" type="button" aria-label="Toggle product details">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 12 21l-9-9V3h9l8 8v2ZM7.5 7.5h.01"/></svg>
+    </button>
+    <button class="rail-button" id="lightingButton" type="button" aria-label="Switch lighting">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+  </aside>
+  <aside class="drawer glass" id="bagDrawer" aria-hidden="true" aria-label="Shopping bag">
+    <header class="drawer-header">
+      <div><span>Shopping bag</span><strong id="bagDrawerCount">0 items</strong></div>
+      <button class="icon-close" id="closeBag" type="button" aria-label="Close shopping bag">×</button>
+    </header>
+    <div class="bag-items" id="bagItems"></div>
+    <footer class="bag-footer">
+      <div class="bag-total"><span>Estimated total</span><strong id="bagTotal">₦0</strong></div>
+      <button class="order-button wide" id="bagWhatsApp" type="button" disabled>ORDER ALL ON WHATSAPP</button>
+    </footer>
+  </aside>
+  <aside class="details-panel glass" id="detailsPanel" aria-hidden="true">
+    <button class="icon-close" id="closeDetails" type="button" aria-label="Close product details">×</button>
+    <span class="panel-kicker">Product details</span><h2 id="detailsName"></h2>
+    <p id="detailsDescription"></p><dl id="detailsList"></dl>
+  </aside>
+  <button class="filter-toggle glass" id="filterToggle" type="button" aria-label="Open product filters" aria-expanded="false">
+    Filters <span id="matchingCount">0</span>
+  </button>
+  <aside class="filter-panel glass" id="filterPanel" aria-hidden="true">
+    <header><div><span>Refine collection</span><strong>Product filters</strong></div><button class="icon-close" id="closeFilters" type="button" aria-label="Close filters">×</button></header>
+    <label>Category<select id="filterCategory"><option value="">All categories</option><option>Bags</option><option>Purses</option><option>Shoes</option><option>Accessories</option></select></label>
+    <label>Audience<select id="filterGender"><option value="">Everyone</option><option>Men</option><option>Women</option><option>Unisex</option></select></label>
+    <label>Product type<select id="filterType"><option value="">All types</option><optgroup label="Bags"><option>Handbags</option><option>Shoulder Bags</option><option>Tote Bags</option><option>Crossbody Bags</option><option>Clutch Bags</option><option>Backpacks</option><option>Mini Bags</option></optgroup><optgroup label="Shoes"><option>Men's Shoes</option><option>Ladies' Shoes</option><option>Sneakers</option><option>Loafers</option><option>Sandals</option><option>Slides</option><option>Formal Shoes</option><option>Casual Shoes</option></optgroup><optgroup label="Purses"><option>Wallets</option><option>Coin Purses</option><option>Card Holders</option><option>Small Purses</option></optgroup></select></label>
+    <label>Colour<select id="filterColour"><option value="">All colours</option><option>Black</option><option>Brown</option><option>Burgundy</option><option>Beige</option><option>Cream</option><option>White</option><option>Gold</option><option>Tan</option><option>Cognac</option></select></label>
+    <label>Size<select id="filterSize"><option value="">Any size</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>Small</option><option>Medium</option><option>Large</option></select></label>
+    <label class="filter-price">Price range<output id="priceOutput">Up to ₦100,000</output><input id="filterPrice" type="range" min="10000" max="150000" step="5000" value="150000"></label>
+    <label class="filter-check"><input id="filterAvailable" type="checkbox" checked> Available only</label>
+    <label class="filter-check"><input id="filterFeatured" type="checkbox"> Featured</label>
+    <label class="filter-check"><input id="filterNew" type="checkbox"> New arrivals</label>
+    <button class="clear-filters" id="clearFilters" type="button">Clear all filters</button>
+  </aside>
+  <nav class="category-dock glass" id="categoryDock" aria-label="Boutique collections">
+    <span class="active-pill" id="categoryPill"></span>
+    <button class="category active" type="button" data-category="All Products">All Products</button>
+    <button class="category" type="button" data-category="Bags">Bags</button>
+    <button class="category" type="button" data-category="Purses">Purses</button>
+    <button class="category" type="button" data-category="Shoes">Shoes</button>
+    <button class="category" type="button" data-category="Accessories">Accessories</button>
+    <button class="category" type="button" data-category="New Arrivals">New Arrivals</button>
+  </nav>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"><span class="cursor-dot"></span><b id="cursorLabel">SWIPE</b></div>
+  <script src="./js/config.js"></script>
+  <script src="./js/demo-products.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/products.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/whatsapp.js"></script>
+  <script src="./js/carousel.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
