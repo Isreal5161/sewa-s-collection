@@ -31,7 +31,7 @@ button { cursor: none; }
   transform: scale(1.08);
   will-change: transform;
 }
- ..boutique.image-mode {
+.boutique.image-mode {
   background-image:
     radial-gradient(70% 58% at 50% 46%, rgba(242,215,123,.08), rgba(8,8,8,.48)),
     url("../images/backgrounds/sewas-showroom-background.png");
