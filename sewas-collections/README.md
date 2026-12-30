@@ -105,6 +105,14 @@ python -m http.server 8080
 
 Open `http://localhost:8080/`. The admin login is at `/admin/login.html`.
 
+## Deploying to Vercel
+
+The Git repository keeps the website inside the `sewas-collections` folder.
+The repository-root `vercel.json` publishes that folder as the static site.
+In Vercel Project Settings, leave **Root Directory** set to the repository root
+and redeploy after pushing changes. Alternatively, set **Root Directory** to
+`sewas-collections` and leave the output directory at its default.
+
 ## Demo mode
 
 When Supabase credentials are missing or production data is unavailable, the storefront automatically uses a built-in catalogue of realistic Nigerian fashion products.
